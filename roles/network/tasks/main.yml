@@ -1,0 +1,37 @@
+---
+
+- name: Ensure systemd-resolved is installed
+  package:
+    name: systemd-resolved
+    state: present
+  when: network_mode == "dns"
+
+- name: Configure DNS in systemd-resolved
+  ini_file:
+    path: /etc/systemd/resolved.conf
+    section: ""
+    option: DNS
+    value: "{{ dns_servers | join(' ') }}"
+  when: network_mode == "dns"
+
+- name: Restart systemd-resolved to apply changes
+  service:
+    name: systemd-resolved
+    state: restarted
+  when: network_mode == "dns"
+  notify: Restart systemd-resolved
+
+# Configure apt proxy if selected
+- name: Configure apt proxy
+  copy:
+    dest: /etc/apt/apt.conf.d/95proxy
+    content: |
+      Acquire::http::Proxy "{{ http_proxy }}";
+      Acquire::https::Proxy "{{ https_proxy }}";
+  when: network_mode == "proxy"
+
+- name: Remove apt proxy if mode != proxy
+  file:
+    path: /etc/apt/apt.conf.d/95proxy
+    state: absent
+  when: network_mode != "proxy"

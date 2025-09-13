@@ -24,6 +24,6 @@
   hosts: all
   become: true
   roles:
-    - docekr
+    - docker
 
 
