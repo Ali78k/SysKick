@@ -1,7 +1,0 @@
----
-
-- name: restart networking
-  service:
-    name: networking
-    state: restarted
-  when: ansible_facts.os_family == "Debian"
