@@ -1,0 +1,16 @@
+---
+# First, include the Galaxy role
+- name: Install Docker using geerlingguy.docker
+  ansible.builtin.include_role:
+    name: geerlingguy.docker
+
+# Then, configure Docker proxy if enabled
+- name: Configure Docker proxy
+  ansible.builtin.template:
+    src: daemon.json.j2
+    dest: /etc/docker/daemon.json
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart docker
+  when: network_mode == "proxy"

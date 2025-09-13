@@ -1,0 +1,29 @@
+---
+
+- name: Netowrk Configurations
+  hosts: all
+  become: true
+  roles:
+    - role: network
+
+- name: install common packages
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: Setup Zsh, Oh My Zsh, and PowerLevel10k
+  hosts: all
+  vars:
+    user: root
+  roles:
+    - role: zsh
+      when: install_zsh | bool
+
+- name: Install docker and configure user access using Galaxy
+  hosts: all
+  become: true
+  roles:
+    - docekr
+
+

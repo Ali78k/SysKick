@@ -1,0 +1,11 @@
+{
+  {% if docker_proxy is defined and docker_proxy != "" %}
+  "proxies": {
+    "default": {
+      "httpProxy": "{{ docker_proxy }}",
+      "httpsProxy": "{{ docker_proxy }}",
+      "noProxy": "localhost,127.0.0.1"
+    }
+  }
+  {% endif %}
+}

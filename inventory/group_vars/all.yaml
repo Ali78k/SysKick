@@ -1,0 +1,49 @@
+## ROLE1: Network Settings
+
+network_mode: "dns"   # dns | proxy | none
+
+dns_servers:
+  - "178.22.122.100" # Shecan IP Address
+  - "185.51.200.2"   # Shecan IP Addres
+  - "1.1.1.1"
+  - "8.8.8.8"
+
+
+
+http_proxy: "http://proxy.example:6424"
+https_proxy: "https://proxy.example:6424"
+
+
+## ROLE2: Install Pakages
+
+packages_common:
+  - git
+  - htop
+  - net-tools
+  - vim
+  - tree
+  - jq
+  - wget
+  - curl
+  - build-essential
+  - gcc
+  - make
+  - cmake
+  - ca-certificates
+  - unzip
+  - tar
+  - fontconfig
+  - tmux
+
+
+## ROLE3: Install ZSH
+install_zsh: false
+
+
+## ROLE4: Install Docker
+docker_packages_state: latest
+docker_install_compose_plugin: true
+docker_users:
+  - user
+
+docker_proxy: "http://proxy.example:6424"
